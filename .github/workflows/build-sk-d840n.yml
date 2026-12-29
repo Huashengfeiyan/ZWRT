@@ -37,6 +37,8 @@ jobs:
           echo "src-git passwall_luci https://github.com/Openwrt-Passwall/openwrt-passwall.git;main" >> feeds.conf.default
           ./scripts/feeds update -a
           ./scripts/feeds install -a
+          sed -i 's/download-ci-llvm[[:space:]]*=[[:space:]]*true/download-ci-llvm=false/g; s/download-ci-llvm[[:space:]]*=[[:space:]]*"true"/download-ci-llvm=false/g; s/download-ci-llvm[[:space:]]*=[[:space:]]*if-unchanged/download-ci-llvm=false/g; s/download-ci-llvm[[:space:]]*=[[:space:]]*"if-unchanged"/download-ci-llvm=false/g' feeds/packages/lang/rust/Makefile
+          grep -n -i "ci-llvm" feeds/packages/lang/rust/Makefile || true
 
       - name: 4. 修改默认后台 IP 地址
         run: |
